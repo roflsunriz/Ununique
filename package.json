@@ -38,10 +38,11 @@
     "source-map-js": "1.2.2",
     "brace-expansion@^1.0.0": "1.1.21",
     "brace-expansion@^5.0.0": "5.0.12",
+    "cross-spawn@^7.0.0": "7.1.2",
     "fast-uri@^3.0.0": "3.1.9",
     "js-yaml@^4.0.0": "4.3.2",
     "minimatch@^10.0.0": "11.0.1",
-    "node-forge@^1.0.0": "1.4.2",
+    "node-forge@^1.0.0": "1.4.3",
     "undici@^7.0.0": "7.30.1"
   },
   "patchedDependencies": {
