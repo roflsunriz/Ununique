@@ -70,7 +70,10 @@ const versions = new Set<string>();
 for (const [key, entry] of minimatches) {
   assert.ok(Array.isArray(entry) && typeof entry[0] === "string");
   const version = entry[0].slice("minimatch@".length);
-  assert.ok(version === "3.1.5" || version === "11.0.1", `未確認のminimatch: ${version}`);
+  assert.ok(
+    version === "3.1.5" || version === "11.0.1" || version === "11.0.9" || version === "11.0.10",
+    `未確認のminimatch: ${version}`
+  );
   const directory = packageDirectory(key);
   assert.equal(JSON.parse(readFileSync(join(directory, "package.json"), "utf8")).version, version);
   if (version === "3.1.5") {
@@ -82,7 +85,11 @@ for (const [key, entry] of minimatches) {
   }
   versions.add(version);
 }
-assert.ok(versions.has("3.1.5") && versions.has("11.0.1"), "minimatch構成の再確認が必要です");
+assert.ok(
+  versions.has("3.1.5") &&
+    (versions.has("11.0.1") || versions.has("11.0.9") || versions.has("11.0.10")),
+  "minimatch構成の再確認が必要です"
+);
 
 const regression = Bun.spawnSync(
   [
