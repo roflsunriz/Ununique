@@ -9,6 +9,7 @@
 
 ### Changed
 
+- TypeScriptを7.1系、Bunを1.5.0へ更新し、ESLint／PrettierをBun標準のnative lint／formatへ移行した。`web-ext`を更新し、不要なlint・format依存を削除したうえで監査済みの推移依存へ解決した。
 - GitHub Actions の月間利用時間を抑えるため、Dependabot version update と自動マージを毎週・即時処理から毎月28日（Asia/Tokyo）の月末一括処理へ変更した。
 
 - 9系統の品質検査matrixをfail-fast化し、workflow別の重複CI取消しとBun依存キャッシュで結果を早く返すようにした。

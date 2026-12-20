@@ -10,9 +10,7 @@ const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8")) a
   browser_action: { default_popup: string };
   options_ui: { page: string };
 };
-const amoMetadata = JSON.parse(
-  readFileSync(join(root, "amo", "metadata.json"), "utf8")
-) as {
+const amoMetadata = JSON.parse(readFileSync(join(root, "amo", "metadata.json"), "utf8")) as {
   default_locale: string;
   name: Record<string, string>;
   summary: Record<string, string>;

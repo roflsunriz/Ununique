@@ -15,8 +15,7 @@ import {
 
 describe("fingerprint normalization", () => {
   test("keeps the browser family and version while normalizing the platform", () => {
-    const userAgent =
-      "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0";
+    const userAgent = "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0";
 
     expect(normalizeUserAgent(userAgent)).toBe(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
@@ -39,8 +38,7 @@ describe("fingerprint normalization", () => {
 
   test("creates one coherent profile for HTTP and JavaScript surfaces", () => {
     const profile = createFingerprintProfile({
-      userAgent:
-        "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0",
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0",
       screenWidth: 1920,
       screenHeight: 1080,
       hardwareConcurrency: 16,

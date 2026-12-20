@@ -1,5 +1,6 @@
 # 調査知見
 
+- 2026-12-20: Bun 1.5.0のネイティブlint／formatへ移行し、TypeScript 7.1.2を直接利用する。ESLint、typescript-eslint、Prettierと旧TS6 aliasは不要になった。web-ext 10.10.0と監査修正版の推移依存で、lint・format・型検査・20件のtest・build・web-ext lint・監査が成功した。
 - TypeScript 7はAPIを含まずtypescript-eslintも未対応のため、`typescript` は `@typescript/typescript6`、TS7 CLIは `@typescript/native` を併用する。`tsc` は7系、`tsc6` は6系。TS 7.1とeslint対応後に再評価する。
 - `bun audit fix` だけでは上流の厳密範囲により脆弱版が残る。親の要求系列ごとにversion-scoped `overrides` と `bun.lock` を同時更新する。Bun 1.4.2のlockfile形式3をCI/Releaseでも揃える。
 - `node-forge` 1.4.2 は DigestInfo を正規DERとして照合する。旧1.4.0向けパッチと監査例外を撤去し、正常な署名構造と余分な要素の拒否を回帰検証する。

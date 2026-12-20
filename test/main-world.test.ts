@@ -88,8 +88,7 @@ describe("main-world protection lifecycle", () => {
     setGlobal("screen", fakeScreen);
 
     const profile = createFingerprintProfile({
-      userAgent:
-        "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0",
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0",
       screenWidth: 2560,
       screenHeight: 1440,
       hardwareConcurrency: 12
@@ -136,7 +135,10 @@ describe("main-world protection lifecycle", () => {
       }
 
       getPixelChecksum(): number {
-        return this.pixels.reduce((sum, value, index) => (sum + value * (index + 1)) % 1000000007, 0);
+        return this.pixels.reduce(
+          (sum, value, index) => (sum + value * (index + 1)) % 1000000007,
+          0
+        );
       }
     }
 
@@ -174,7 +176,15 @@ describe("main-world protection lifecycle", () => {
         return ["WEBGL_debug_renderer_info", "OES_texture_float"];
       }
 
-      readPixels(_x: number, _y: number, _width: number, _height: number, _format: number, _type: number, pixels: Uint8Array): void {
+      readPixels(
+        _x: number,
+        _y: number,
+        _width: number,
+        _height: number,
+        _format: number,
+        _type: number,
+        pixels: Uint8Array
+      ): void {
         pixels.fill(128);
       }
     }
