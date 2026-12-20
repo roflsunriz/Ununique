@@ -4,8 +4,8 @@
 
 ### Fixed
 
+- `web-ext`配下の実際のminimatch 3を使って、依存監査の非増幅回帰を検証するよう修正した。
 - READMEでfindings.mdへの案内に置き換わっていた本文を復元し、構成・開発・検証の説明をREADMEから直接読めるようにした。移動後のREADME更新は保持した。
-
 
 ### Changed
 
@@ -21,6 +21,7 @@
 
 ### Security
 
+- node-forge の実効版を 1.4.4 に揃え、監査スクリプトもその固定版を検証するよう更新した。
 - 依存の既知の脆弱性に対応するため、fast-uri、undici、node-forgeとminimatch 10系を修正版へ更新した。deepmergeは修正版公開まで限定パッチと攻撃回帰を適用する。
 - node-forgeの上流修正版へ移行し、旧パッチとその監査例外を撤去した。minimatch 3系の判定差は実装と回帰を照合し、未確認の監査結果は引き続き失敗させる。
 - 依存監査の失敗を解消するため、brace-expansion、fast-uri、js-yaml、undici、shell-quote、source-map-js を親依存の系列に合う修正版へ更新した。
@@ -29,12 +30,10 @@
 
 ### Changed
 
-
 - 共通指針と固有の知見を区別して参照できるよう、AGENTS・READMEなどの実現手段、例外と調査知見を `findings.md` へ分離し、着手前の全文確認と更新先を統一した。
 - 開発時の解析と整形を最新の互換版で維持するため、ESLint、globals、typescript-eslint、Prettier を更新した。
 
 - version-scoped override を確実に解決できるよう、Bun と CI・Release を 1.4.2 に揃え、形式3のロックを再生成した。
-
 
 - 不具合・機能提案などの受付とPRの記入形式を揃え、プロジェクト固有の確認項目を残した。 READMEは既存の意味と手順を保ち、実装と異なる説明や読みにくい表現を修正した。
 
